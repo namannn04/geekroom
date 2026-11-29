@@ -358,6 +358,11 @@ export const corporateTestimonials: Testimonial[] = [
     image: "/images/testimonials/abhijit-kar.jpg",
     quote: "They manage hackathons really well. I've been part of several hackathons, but Geek Room's organisation is commendable.",
   },
+  {
+    name: "Swapnoneel Saha",
+    role: "GTM Engineer, Bifrost (by Maxim AI)",
+    quote: "Partnering with Geek Room for our hackathon was a fantastic experience. They handled the entire execution seamlessly, stayed open to feedback at every step, and were super responsive throughout.",
+  },
 ];
 
 /** Headline numbers used in the impact band (all taken from Geek Room's own figures). */

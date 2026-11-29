@@ -7,6 +7,13 @@ import { corporateTestimonials } from "@/data/site";
 
 const STEP_MS = 7000;
 
+const initials = (name = "") =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
+
 /** One large quote at a time from partner and industry voices; rotates while on screen, pick any speaker. */
 export default function PartnerTestimonials() {
   const root = useRef<HTMLDivElement>(null);
@@ -30,7 +37,13 @@ export default function PartnerTestimonials() {
           <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.4 }}>
             <blockquote className="mt-4 font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.15] font-bold [font-stretch:88%]">{t.quote}</blockquote>
             <figcaption className="mt-8 flex items-center gap-4">
-              {t.image && <Image src={t.image} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />}
+              {t.image ? (
+                <Image src={t.image} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
+              ) : (
+                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-ink font-mono text-sm text-orange">
+                  {initials(t.name)}
+                </span>
+              )}
               <span>
                 <span className="block font-display text-lg font-bold [font-stretch:90%]">{t.name}</span>
                 <span className="block text-sm text-muted">{t.role}</span>
@@ -56,8 +69,12 @@ export default function PartnerTestimonials() {
                   active ? "border-orange bg-ink" : "border-line hover:border-line-strong"
                 }`}
               >
-                {c.image && (
+                {c.image ? (
                   <Image src={c.image} alt="" width={40} height={40} className={`size-10 rounded-full object-cover transition-all ${active ? "" : "grayscale"}`} />
+                ) : (
+                  <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full bg-ink-3 font-mono text-xs ${active ? "text-orange" : "text-subtle"}`}>
+                    {initials(c.name)}
+                  </span>
                 )}
                 <span className="min-w-0">
                   <span className="block truncate text-sm text-paper">{c.name}</span>

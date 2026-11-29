@@ -83,7 +83,7 @@ export default function Testimonials({ index = "07" }: { index?: string }) {
           intro="Partners, mentors and hackers on what it's like to build with Geek Room."
         />
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
           {corporateTestimonials.map((t) => (
             <FeaturedCard key={t.name} t={t} />
           ))}
