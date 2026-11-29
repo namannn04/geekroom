@@ -5,6 +5,7 @@ export const site = {
   name: "Geek Room",
   email: "team@geekroom.co.in",
   calendly: "https://calendly.com/team-geekroom/30min",
+  spaces: "https://spaces.geekroom.co.in/",
   socials: {
     linktree: "https://linktr.ee/geekroom",
     linkedin: "https://www.linkedin.com/company/geekr00m/",
@@ -18,7 +19,7 @@ export const navLinks: { label: string; href: string; external?: boolean; badge?
   { label: "Events", href: "/event" },
   { label: "Services", href: "/services" },
   { label: "Partners", href: "/partners" },
-  { label: "Spaces", href: "https://spaces.geekroom.co.in/", external: true, badge: "Beta" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Contact", href: "/contact-us" },
 ];
 
@@ -33,6 +34,7 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
       { label: "About us", href: "/about-us" },
       { label: "Our events", href: "/event" },
       { label: "Partners", href: "/partners" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "Brochure", href: "/brochure" },
       { label: "Contact", href: "/contact-us" },
     ],

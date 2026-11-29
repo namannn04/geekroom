@@ -131,12 +131,14 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
         <ThemeToggle />
         <a
-          href={site.socials.linktree}
+          href={site.spaces}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-primary hidden !py-2.5 lg:inline-flex"
         >
-          Join community <ArrowUpRight className="size-3.5" />
+          Spaces
+          <span className="rounded-full bg-ink px-1.5 py-px text-[9px] leading-tight font-semibold tracking-[0.06em] text-orange">Beta</span>
+          <ArrowUpRight className="size-3.5" />
         </a>
 
         <button
@@ -194,8 +196,10 @@ export default function Navbar() {
               <a href={`mailto:${site.email}`} className="font-mono text-sm text-muted">
                 {site.email}
               </a>
-              <a href={site.socials.linktree} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
-                Join community <ArrowUpRight className="size-3.5" />
+              <a href={site.spaces} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
+                Spaces
+                <span className="rounded-full bg-ink px-1.5 py-px text-[9px] leading-tight font-semibold tracking-[0.06em] text-orange">Beta</span>
+                <ArrowUpRight className="size-3.5" />
               </a>
             </div>
           </motion.div>

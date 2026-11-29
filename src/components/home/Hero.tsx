@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SplitText } from "gsap/SplitText";
 import DeferredDecoration from "@/components/motion/DeferredDecoration";
 import DotField from "@/components/ui/DotField";
 import GeekMark from "@/components/ui/GeekMark";
 import { EASE_EXPO } from "@/lib/motion";
-import { partners } from "@/data/site";
+import { partners, site } from "@/data/site";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { stat } from "@/data/stats";
 
@@ -110,9 +110,9 @@ export default function Hero() {
             <Link href="/services" className="btn-primary cursor-pointer">
               Grow with us <ArrowUpRight className="size-4" />
             </Link>
-            <Link href="/event" className="btn-ghost cursor-pointer">
-              See the events <ArrowDownRight className="size-4" />
-            </Link>
+            <a href={site.socials.linktree} target="_blank" rel="noopener noreferrer" className="btn-ghost cursor-pointer">
+              Join the community <ArrowUpRight className="size-4" />
+            </a>
           </div>
         </div>
 
