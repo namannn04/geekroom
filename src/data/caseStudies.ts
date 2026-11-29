@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
     date: "Oct – Nov 2026",
     image: "/images/events/global-ai-hackathon.webp",
     links: [
-      { href: "https://hackculture.io/hackathons/ai-global-hackathon", label: "Hackathon on HackCulture", external: true },
+      { href: "https://hackculture.io/hackathons/ai-global-hackathon", label: "Hackathon site", external: true },
       { href: "https://github.com/maximhq/bifrost", label: "Bifrost on GitHub", external: true },
     ],
     challenge: [
@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       {
         title: "A fully virtual, global AI hackathon",
-        text: "We ran the Global AI Hackathon on HackCulture from 9 October to 29 November 2026, open to anyone in any country, in teams of 1–4, with an $11.5K prize pool. Discord carried announcements, support and team formation.",
+        text: "We ran the Global AI Hackathon from 9 October to 29 November 2026, open to anyone in any country, in teams of 1–4, with an $11.5K prize pool. Discord carried announcements, support and team formation.",
         link: { href: "/event/global-ai-hackathon", label: "See the event" },
       },
       {

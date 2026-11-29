@@ -37,23 +37,31 @@ export default async function CaseStudyPage({ params }: Props) {
         <Link href="/case-studies" className="btn-ghost mb-10 !py-2">
           <ArrowLeft className="size-3.5" /> All case studies
         </Link>
-        <div className="flex items-center gap-4">
-          <Image src={study.logo} alt={`${study.client} logo`} width={72} height={72} priority className="size-14 rounded-xl bg-paper object-contain p-1.5 md:size-16" />
-          <p className="label">Case study · {study.category}</p>
-        </div>
-        <h1 className="display mt-8 max-w-[18ch] text-[clamp(2.6rem,7vw,6rem)]">{study.title}</h1>
-        <p className="mt-8 max-w-[42rem] text-lg leading-relaxed text-muted md:text-xl">{study.summary}</p>
-        {study.links && (
-          <div className="mt-10 flex flex-wrap gap-3">
-            {study.links.map((l, i) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn-primary" : "btn-ghost"}>
-                {l.label} <ArrowUpRight className="size-4" />
-              </a>
-            ))}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div>
+            <div className="flex items-center gap-4">
+              <Image src={study.logo} alt={`${study.client} logo`} width={72} height={72} priority className="size-14 rounded-xl bg-paper object-contain p-1.5 md:size-16" />
+              <p className="label">Case study · {study.category}</p>
+            </div>
+            <h1 className="display mt-8 text-[clamp(2.6rem,7vw,6rem)] lg:text-[clamp(2.8rem,4.6vw,4.75rem)]">{study.title}</h1>
+            <p className="mt-8 max-w-[42rem] text-lg leading-relaxed text-muted md:text-xl">{study.summary}</p>
+            {study.links && (
+              <div className="mt-10 flex flex-wrap gap-3">
+                {study.links.map((l, i) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn-primary" : "btn-ghost"}>
+                    {l.label} <ArrowUpRight className="size-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-        )}
 
-        <dl className="mt-12 grid border-t border-l border-line sm:grid-cols-3">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-ink-3">
+            <Image src={study.image} alt="" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          </div>
+        </div>
+
+        <dl className="mt-14 grid border-t border-l border-line sm:grid-cols-3">
           {meta.map((m) => (
             <div key={m.label} className="border-r border-b border-line p-5">
               <dt className="label">{m.label}</dt>
@@ -61,10 +69,6 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           ))}
         </dl>
-
-        <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-ink-3">
-          <Image src={study.image} alt="" fill priority sizes="(min-width: 1320px) 1320px, 100vw" className="object-cover" />
-        </div>
       </section>
 
       <section className="shell grid gap-12 py-24 md:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
