@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
+import VideoCard from "@/components/services/VideoCard";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -42,6 +43,15 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
         <h1 className="display mt-8 max-w-[18ch] text-[clamp(2.6rem,7vw,6rem)]">{study.title}</h1>
         <p className="mt-8 max-w-[42rem] text-lg leading-relaxed text-muted md:text-xl">{study.summary}</p>
+        {study.links && (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {study.links.map((l, i) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn-primary" : "btn-ghost"}>
+                {l.label} <ArrowUpRight className="size-4" />
+              </a>
+            ))}
+          </div>
+        )}
 
         <dl className="mt-12 grid border-t border-l border-line sm:grid-cols-3">
           {meta.map((m) => (
@@ -75,7 +85,11 @@ export default async function CaseStudyPage({ params }: Props) {
               <h3 className="mt-4 font-display text-2xl font-bold [font-stretch:90%]">{a.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{a.text}</p>
               {a.link && (
-                <Link href={a.link.href} className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-orange uppercase hover:underline">
+                <Link
+                  href={a.link.href}
+                  {...(a.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-orange uppercase hover:underline"
+                >
                   {a.link.label} <ArrowUpRight className="size-3.5" />
                 </Link>
               )}
@@ -85,8 +99,8 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       <section className="shell pb-24 md:pb-32">
-        <SectionHead index="03" title={<>The <em>results</em></>} />
-        <ul className="mt-14 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHead index="03" title={<>The <em>results</em></>} intro={study.impact} />
+        <ul className={`mt-14 grid border-t border-l border-line sm:grid-cols-2 ${study.results.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {study.results.map((r) => (
             <li key={r.label} className="border-r border-b border-line p-6 md:p-8">
               <p className="display text-[clamp(2.4rem,4vw,3.5rem)] text-orange">{r.value}</p>
@@ -95,6 +109,21 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {study.videos && (
+        <section className="shell pb-24 md:pb-32">
+          <SectionHead index="04" title={<>Watch it <em>live</em></>} intro="The livestreams from the campaign, recorded in full." />
+          <ul className="mt-14 grid gap-4 md:grid-cols-2">
+            {study.videos.map((v) => (
+              <li key={v.href}>
+                <a href={v.href} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${v.title} on YouTube`} className="block">
+                  <VideoCard src={v.image} title={v.title} meta={v.meta} duration={v.duration} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {study.quote && (
         <section className="shell pb-24 md:pb-32">
