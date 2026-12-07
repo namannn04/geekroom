@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
   if (!study) return {};
-  return pageMetadata({ title: `${study.client} case study`, description: study.summary, path: `/case-studies/${study.slug}` });
+  return pageMetadata({ title: study.title, description: study.summary, path: `/case-studies/${study.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
