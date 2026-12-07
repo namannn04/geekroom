@@ -55,7 +55,7 @@ const initiatives: Initiative[] = [
     ran: ["Global hackathon", "Partner podcast", "Community promotion"],
     image: "/images/events/global-ai-hackathon.webp",
     span: "md:col-span-2 lg:col-span-2",
-    href: "/case-studies/bifrost",
+    href: "/event/global-ai-hackathon",
   },
   {
     n: "02",
