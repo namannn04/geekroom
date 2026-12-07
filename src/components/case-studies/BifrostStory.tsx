@@ -87,7 +87,7 @@ function Hero({ study }: { study: CaseStudy }) {
           transition={{ duration: 1, delay: 0.2, ease: EASE }}
         >
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-ink-3">
-            <Image src={study.image} alt="" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/events/global-ai-hackathon.webp" alt="" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           {countries && (
             <motion.div

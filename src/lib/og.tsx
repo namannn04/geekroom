@@ -96,6 +96,12 @@ export type OgCard = {
 };
 
 /** Render a page's preview card. */
+/** Serve a ready-made poster from /public as the preview image, unchanged */
+export async function poster(src: string) {
+  const file = await readFile(path.join(process.cwd(), "public", src));
+  return new Response(new Uint8Array(file), { headers: { "Content-Type": src.endsWith(".png") ? "image/png" : "image/jpeg" } });
+}
+
 export async function renderOg({ eyebrow, title, subtitle, live, image, logos }: OgCard) {
   const [fonts, cover, logoImgs] = await Promise.all([
     loadFonts(),
