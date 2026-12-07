@@ -15,8 +15,10 @@ export type CaseStudy = {
   date: string;
   /** Cover image on the case studies list (and the page, unless a bespoke layout picks its own) */
   image: string;
-  /** Posters for link previews: square for Open Graph (WhatsApp, LinkedIn, iMessage), wide for X */
-  social?: { square: string; wide: string };
+  /** Shorter title for the link-preview card, when the full one would be cut off */
+  shortTitle?: string;
+  /** Square poster for the link-preview card, so the whole poster shows instead of a cropped cover */
+  preview?: string;
   /** Buttons under the summary, e.g. the event platform or the product's repo */
   links?: Link[];
   challenge: string[];
@@ -42,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
     services: ["Hackathons", "Developer marketing", "GitHub & Reddit marketing", "Developer feedback", "Content"],
     date: "Oct – Dec 2026",
     image: "/images/case-studies/quarter-in-review-poster.webp",
-    social: { square: "/images/case-studies/quarter-in-review-poster-square.jpg", wide: "/images/case-studies/quarter-in-review-poster.jpg" },
+    preview: "/images/case-studies/quarter-in-review-poster-square.jpg",
     challenge: [
       "Fourteen partner companies each wanted their own program this quarter, and each wanted it live now. Some needed builders from around the world using their product, some needed reach across India, and some needed developers to find and star their repos.",
       "Running seven initiatives in parallel usually means something slips: a partner gets less attention, promotion runs late, or the wrap-up never arrives. The goal was to run all seven at full quality, with each partner getting the same care as if they were the only one.",
@@ -120,7 +122,8 @@ export const caseStudies: CaseStudy[] = [
     services: ["Hackathons", "Livestreams", "Community"],
     date: "Oct – Nov 2026",
     image: "/images/case-studies/bifrost-poster.webp",
-    social: { square: "/images/case-studies/bifrost-poster-square.jpg", wide: "/images/case-studies/bifrost-poster.jpg" },
+    preview: "/images/case-studies/bifrost-poster-square.jpg",
+    shortTitle: "Bifrost crossed 10K GitHub stars",
     links: [
       { href: "https://hackculture.io/hackathons/ai-global-hackathon", label: "Hackathon site", external: true },
       { href: "https://github.com/maximhq/bifrost", label: "Bifrost on GitHub", external: true },

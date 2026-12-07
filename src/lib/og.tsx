@@ -89,19 +89,13 @@ export type OgCard = {
   subtitle?: string;
   /** Pulsing "live" dot before the eyebrow */
   live?: boolean;
-  /** Image from /public shown on the right, e.g. an event cover */
+  /** Image from /public shown on the right in a square frame, e.g. an event cover or a square poster */
   image?: string;
   /** Logos from /public shown in a row under the subtitle */
   logos?: string[];
 };
 
 /** Render a page's preview card. */
-/** Serve a ready-made poster from /public as the preview image, unchanged */
-export async function poster(src: string) {
-  const file = await readFile(path.join(process.cwd(), "public", src));
-  return new Response(new Uint8Array(file), { headers: { "Content-Type": src.endsWith(".png") ? "image/png" : "image/jpeg" } });
-}
-
 export async function renderOg({ eyebrow, title, subtitle, live, image, logos }: OgCard) {
   const [fonts, cover, logoImgs] = await Promise.all([
     loadFonts(),
