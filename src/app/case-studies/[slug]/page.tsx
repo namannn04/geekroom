@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import VideoCard from "@/components/services/VideoCard";
+import QuarterInReview from "@/components/case-studies/QuarterInReview";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,6 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CaseStudyPage({ params }: Props) {
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
+
+  // Studies with a bespoke, visual layout
+  if (study.slug === "seven-initiatives-one-quarter") {
+    return (
+      <>
+        <QuarterInReview />
+        <ClosingCta />
+      </>
+    );
+  }
 
   const meta = [
     { label: "Client", value: study.client },
@@ -102,8 +113,23 @@ export default async function CaseStudyPage({ params }: Props) {
         </ol>
       </section>
 
+      {study.operatingModel && (
+        <section className="shell grid gap-12 pb-24 md:pb-32 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <SectionHead size="sm" index="03" title={<>How we <em>ran it</em></>} />
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {study.operatingModel.map((m, i) => (
+              <li key={m.title} className="rounded-[1.25rem] border border-line bg-ink-2 p-6 md:p-8">
+                <span aria-hidden className={`block h-1 w-8 rounded-full ${i % 3 === 0 ? "bg-orange" : "bg-teal"}`} />
+                <h3 className="mt-4 font-display text-2xl font-bold [font-stretch:90%]">{m.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="shell pb-24 md:pb-32">
-        <SectionHead index="03" title={<>The <em>results</em></>} intro={study.impact} />
+        <SectionHead index={study.operatingModel ? "04" : "03"} title={<>The <em>results</em></>} intro={study.impact} />
         <ul className={`mt-14 grid border-t border-l border-line sm:grid-cols-2 ${study.results.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {study.results.map((r) => (
             <li key={r.label} className="border-r border-b border-line p-6 md:p-8">
@@ -116,7 +142,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {study.videos && (
         <section className="shell pb-24 md:pb-32">
-          <SectionHead index="04" title={<>Watch it <em>live</em></>} intro="The livestreams from the campaign, recorded in full." />
+          <SectionHead index={study.operatingModel ? "05" : "04"} title={<>Watch it <em>live</em></>} intro="The livestreams from the campaign, recorded in full." />
           <ul className="mt-14 grid gap-4 md:grid-cols-2">
             {study.videos.map((v) => (
               <li key={v.href}>
@@ -151,22 +177,28 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
       )}
 
-      <section className="shell pb-24 md:pb-32">
-        <div className="rounded-[1.75rem] bg-orange p-8 text-ink md:p-12">
-          <p className="display text-[clamp(2rem,5vw,4rem)]">Want results like these?</p>
-          <p className="mt-4 max-w-[34rem] text-lg leading-relaxed">
-            Tell us about your product and the developers you want to reach. We&apos;ll put together a plan.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-paper hover:bg-ink-3">
-              Book a call <ArrowUpRight className="size-4" />
-            </a>
-            <Link href="/services" className="btn border border-ink/30 hover:bg-ink/10">
-              See our services <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </>
+  );
+}
+
+function ClosingCta() {
+  return (
+    <section className="shell pb-24 md:pb-32">
+      <div className="rounded-[1.75rem] bg-orange p-8 text-ink md:p-12">
+        <p className="display text-[clamp(2rem,5vw,4rem)]">Want results like these?</p>
+        <p className="mt-4 max-w-[34rem] text-lg leading-relaxed">
+          Tell us about your product and the developers you want to reach. We&apos;ll put together a plan.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-paper hover:bg-ink-3">
+            Book a call <ArrowUpRight className="size-4" />
+          </a>
+          <Link href="/services" className="btn border border-ink/30 hover:bg-ink/10">
+            See our services <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
