@@ -363,7 +363,7 @@ export const corporateTestimonials: Testimonial[] = [
   {
     name: "Swapnoneel Saha",
     role: "GTM Engineer, Bifrost (by Maxim AI)",
-    image: "/images/testimonials/swapnoneel-saha.jpg",
+    image: "/images/testimonials/swapnoneel-saha-x.jpg",
     quote: "Partnering with Geek Room for our hackathon was a fantastic experience. They handled the entire execution seamlessly, stayed open to feedback at every step, and were super responsive throughout.",
   },
 ];

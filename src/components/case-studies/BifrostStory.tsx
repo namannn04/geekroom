@@ -3,13 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, Bot, Eye, Gauge, GitPullRequest, Search, Star, Users } from "lucide-react";
-import { MarkGithubIcon } from "@primer/octicons-react";
+import { ArrowLeft, ArrowUpRight, Bot, Eye, Gauge, GitPullRequest, Globe2, Radio, ShieldCheck, Users } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import Funnel from "@/components/ui/Funnel";
 import Reveal from "@/components/ui/Reveal";
 import VideoCard from "@/components/services/VideoCard";
-import { CountUp, EASE, flag, Logo, Section, useSeen } from "@/components/case-studies/kit";
+import { CountUp, EASE, flag, Section, useSeen } from "@/components/case-studies/kit";
 import type { CaseStudy } from "@/data/caseStudies";
 
 /*
@@ -29,7 +28,7 @@ const result = (study: CaseStudy, label: RegExp) => study.results.find((r) => la
 
 function Hero({ study }: { study: CaseStudy }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
-  const kpis = [/Registrations/, /Projects/, /Countries/, /GitHub stars/].map((re) => result(study, re)).filter(Boolean) as CaseStudy["results"];
+  const kpis = [/Projects/, /Countries/, /Registrations/, /Teams/].map((re) => result(study, re)).filter(Boolean) as CaseStudy["results"];
   const countries = result(study, /Countries/);
 
   return (
@@ -266,7 +265,7 @@ function Challenge({ study }: { study: CaseStudy }) {
           </div>
         </div>
         <Reveal delay={0.1}>
-          <p className="label mb-3">What builders got their hands on</p>
+          <p className="label mb-3">What Bifrost does</p>
           <Gateway />
         </Reveal>
       </div>
@@ -278,7 +277,7 @@ function Challenge({ study }: { study: CaseStudy }) {
 
 const milestones = [
   { date: "9 Oct", title: "Hackathon opens", text: "Registration and team formation, worldwide" },
-  { date: "1 Nov", title: "Problem statements live", text: "Three themes designed with Bifrost" },
+  { date: "1 Nov", title: "Problem statements live", text: "Six challenges, four from Bifrost" },
   { date: "15 Nov", title: "Prototypes due", text: "Two-week build window closes" },
   { date: "29 Nov", title: "Final judging", text: "Bifrost track pitched live on YouTube", live: true },
 ];
@@ -338,30 +337,31 @@ function Timeline() {
 
 /* ---------------------------------------------------------------- problem statements */
 
+/** Bifrost's four problem statements, as published on the hackathon site */
 const themes = [
-  { icon: Bot, title: "A coding agent on the fewest tokens", text: "Finishes real tasks while surviving provider outages and enforcing spend limits.", partners: ["Bifrost by Maxim AI"] },
-  { icon: Gauge, title: "A benchmarking platform for AI agents", text: "A platform for benchmarking AI agents.", partners: ["Bifrost by Maxim AI"] },
-  { icon: GitPullRequest, title: "Extend the gateway itself", text: "A plugin, provider integration or feature worth sending upstream to the open-source repo.", partners: ["Bifrost by Maxim AI"] },
-  { icon: Search, title: "Joint challenge with Tavily", text: "Build with both Bifrost and Tavily's web search for agents.", partners: ["Bifrost by Maxim AI", "Tavily"] },
+  { icon: Bot, title: "A coding agent that gets the job done on the fewest tokens", text: "Real development tasks at low cost, through provider outages, with spending limits and approval before risky actions." },
+  { icon: Gauge, title: "A benchmarking platform for AI agents, not just models", text: "Run agents on identical tasks and compare success, steps, tool calls, tokens, cost and time." },
+  { icon: ShieldCheck, title: "An agent that pentests a target on its own", text: "Authorized penetration testing in an isolated lab, ending in an actionable security report." },
+  { icon: GitPullRequest, title: "Extend the open-source Bifrost gateway", text: "A plugin, provider integration or developer tool, ready to propose as an upstream pull request." },
 ];
 
 function Themes() {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <Section>
-      <SectionHead index="03" title={<>Problems built <em>around Bifrost</em></>} intro="Half the hackathon's themes were designed with the Bifrost team, so every project in them ran through the gateway." />
+      <SectionHead index="03" title={<>Problem statements <em>from Bifrost</em></>} intro="Four of the six challenges came from the Bifrost team and two from Tavily. Teams picked the one they wanted to solve." />
       <div ref={ref} className="mt-12 grid gap-4 lg:grid-cols-[0.7fr_1.3fr]">
         <div className="flex flex-col justify-between gap-8 rounded-[1.5rem] bg-orange p-6 text-ink md:p-8">
-          <p className="font-mono text-xs tracking-[0.1em] uppercase">Hackathon themes</p>
+          <p className="font-mono text-xs tracking-[0.1em] uppercase">Problem statements</p>
           <div>
-            <p className="display text-[clamp(4rem,9vw,7rem)] leading-none">3 of 6</p>
-            <p className="mt-2">designed with Bifrost, plus a joint challenge with Tavily</p>
+            <p className="display text-[clamp(4rem,9vw,7rem)] leading-none">4 of 6</p>
+            <p className="mt-2">from the Bifrost team, alongside two from Tavily</p>
           </div>
           <div className="grid grid-cols-6 gap-2">
             {Array.from({ length: 6 }, (_, i) => (
               <motion.span
                 key={i}
-                className={`aspect-square rounded-lg ${i < 3 ? "bg-ink" : "border-2 border-ink/30"}`}
+                className={`aspect-square rounded-lg ${i < 4 ? "bg-ink" : "border-2 border-ink/30"}`}
                 initial={{ scale: 0, rotate: -20 }}
                 animate={seen ? { scale: 1, rotate: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease: EASE }}
@@ -383,11 +383,6 @@ function Themes() {
               </span>
               <h3 className="mt-5 font-display text-xl leading-tight font-bold [font-stretch:90%]">{t.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{t.text}</p>
-              <span className="theme-dark mt-5 inline-flex w-fit items-center gap-4 rounded-xl bg-ink px-3 py-2 [&_img]:max-h-5 [&_.size-6]:size-5">
-                {t.partners.map((p) => (
-                  <Logo key={p} name={p} />
-                ))}
-              </span>
             </motion.li>
           ))}
         </ul>
@@ -409,7 +404,6 @@ function Results({ study }: { study: CaseStudy }) {
       const { value, suffix } = parse(r!.value);
       return { value, suffix, label: r!.label };
     });
-  const stars = result(study, /GitHub stars/);
   const countries = result(study, /Countries/);
   const impressions = result(study, /Impressions/);
 
@@ -423,90 +417,61 @@ function Results({ study }: { study: CaseStudy }) {
         </Reveal>
 
         <div className="grid gap-4">
-          {stars && (
+          {countries && (
             <motion.div
-              className="relative overflow-hidden rounded-[1.5rem] bg-paper p-6 text-ink md:p-8"
+              className="rounded-[1.5rem] bg-paper p-6 text-ink md:p-8"
               initial={{ opacity: 0, y: 30 }}
               animate={seen ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, ease: EASE }}
             >
-              {[0, 1, 2, 3, 4].map((i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden
-                  className="absolute text-orange"
-                  style={{ right: `${8 + i * 9}%`, top: `${14 + (i % 2) * 34}%` }}
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={seen ? { opacity: [0, 1, 0.6], scale: [0, 1.2, 1], rotate: [0, 20, 0] } : {}}
-                  transition={{ duration: 1, delay: 1.2 + i * 0.15 }}
-                >
-                  <Star className="size-5 fill-current" />
-                </motion.span>
-              ))}
-              <MarkGithubIcon className="size-7" />
+              <Globe2 className="size-7" />
               <p className="display mt-4 text-[clamp(3.5rem,7vw,5.5rem)] leading-none">
-                <CountUp {...parse(stars.value)} run={seen} />
+                <CountUp {...parse(countries.value)} run={seen} />
               </p>
-              <p className="mt-2 text-ink/75">{stars.label}</p>
+              <p className="mt-2 text-ink/75">{countries.label}</p>
+              <p className="mt-6 font-mono text-[10px] tracking-[0.1em] text-ink/60 uppercase">Finalists pitched from</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {finalistsFrom.map((c, i) => (
+                  <motion.li
+                    key={c}
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5 text-sm"
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={seen ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.4, delay: 0.8 + i * 0.1, ease: EASE }}
+                  >
+                    <span className="text-lg leading-none">{flag(c)}</span> {c}
+                  </motion.li>
+                ))}
+                <li className="px-1 py-1.5 text-sm text-ink/60">and beyond</li>
+              </ul>
             </motion.div>
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {countries && (
-              <motion.div
-                className="rounded-[1.5rem] border border-line bg-ink-2 p-6"
-                initial={{ opacity: 0, y: 30 }}
-                animate={seen ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-              >
-                <p className="display text-5xl">
-                  <CountUp {...parse(countries.value)} run={seen} delay={0.2} />
-                </p>
-                <p className="mt-1 text-sm text-muted">{countries.label}</p>
-                <p className="mt-5 font-mono text-[10px] tracking-[0.1em] text-subtle uppercase">Finalists pitched from</p>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {finalistsFrom.map((c, i) => (
-                    <motion.li
-                      key={c}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink px-2.5 py-1 text-xs"
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={seen ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 0.4, delay: 0.8 + i * 0.1, ease: EASE }}
-                    >
-                      <span className="text-base leading-none">{flag(c)}</span> {c}
-                    </motion.li>
-                  ))}
-                  <li className="px-1 py-1 text-xs text-subtle">and beyond</li>
-                </ul>
-              </motion.div>
-            )}
-            <div className="grid gap-4">
-              {impressions && (
-                <motion.div
-                  className="rounded-[1.5rem] border border-line bg-ink-2 p-6"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={seen ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-                >
-                  <Eye className="size-5 text-teal" />
-                  <p className="display mt-3 text-4xl">
-                    <CountUp {...parse(impressions.value)} run={seen} delay={0.3} />
-                  </p>
-                  <p className="mt-1 text-sm text-muted">{impressions.label}</p>
-                </motion.div>
-              )}
-              <motion.div
-                className="rounded-[1.5rem] border border-line bg-ink-2 p-6"
-                initial={{ opacity: 0, y: 30 }}
-                animate={seen ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-              >
-                <Users className="size-5 text-teal" />
-                <p className="display mt-3 text-4xl">
-                  1–<CountUp value={4} run={seen} delay={0.4} />
-                </p>
-                <p className="mt-1 text-sm text-muted">Builders per team</p>
-              </motion.div>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              impressions && { icon: Eye, value: parse(impressions.value), label: impressions.label },
+              { icon: Radio, value: { value: 4, suffix: "h+" }, label: "Streamed live: workshop and finals" },
+              { icon: Users, value: { value: 4, suffix: "" }, prefix: "1–", label: "Builders per team" },
+            ]
+              .filter(Boolean)
+              .map((c, i) => {
+                const card = c as { icon: typeof Eye; value: { value: number; suffix: string }; prefix?: string; label: string };
+                return (
+                  <motion.div
+                    key={card.label}
+                    className="rounded-[1.5rem] border border-line bg-ink-2 p-6"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={seen ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.8, delay: 0.15 + i * 0.15, ease: EASE }}
+                  >
+                    <card.icon className="size-5 text-teal" />
+                    <p className="display mt-3 text-4xl">
+                      {card.prefix}
+                      <CountUp {...card.value} run={seen} delay={0.2 + i * 0.1} />
+                    </p>
+                    <p className="mt-1 text-sm text-muted">{card.label}</p>
+                  </motion.div>
+                );
+              })}
           </div>
         </div>
       </div>
