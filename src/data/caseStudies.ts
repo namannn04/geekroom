@@ -25,14 +25,14 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "seven-initiatives-one-quarter",
     client: "14 partner companies",
-    logo: "/images/partners/geek-room.svg",
+    logo: "/images/brand/geek-room-badge.png",
     category: "Quarter in review",
     title: "Seven initiatives, one quarter, none dropped",
     summary:
       "In one quarter we ran seven developer growth programs for 14 companies at the same time: global build challenges, flagship hackathons across India and organic developer marketing. Here is what ran and how we kept all seven on track.",
     services: ["Hackathons", "Developer marketing", "GitHub & Reddit marketing", "Developer feedback", "Content"],
     date: "Oct – Dec 2026",
-    image: "/images/events/code-cubicle-6.webp",
+    image: "/images/case-studies/quarter-in-review-poster.webp",
     challenge: [
       "Fourteen partner companies each wanted their own program this quarter, and each wanted it live now. Some needed builders from around the world using their product, some needed reach across India, and some needed developers to find and star their repos.",
       "Running seven initiatives in parallel usually means something slips: a partner gets less attention, promotion runs late, or the wrap-up never arrives. The goal was to run all seven at full quality, with each partner getting the same care as if they were the only one.",

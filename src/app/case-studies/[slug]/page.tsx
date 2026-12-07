@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
+import QuarterInReview from "@/components/case-studies/QuarterInReview";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,6 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CaseStudyPage({ params }: Props) {
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
+
+  // Studies with a bespoke, visual layout
+  if (study.slug === "seven-initiatives-one-quarter") {
+    return (
+      <>
+        <QuarterInReview />
+        <ClosingCta />
+      </>
+    );
+  }
 
   const meta = [
     { label: "Client", value: study.client },
@@ -133,22 +144,28 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
       )}
 
-      <section className="shell pb-24 md:pb-32">
-        <div className="rounded-[1.75rem] bg-orange p-8 text-ink md:p-12">
-          <p className="display text-[clamp(2rem,5vw,4rem)]">Want results like these?</p>
-          <p className="mt-4 max-w-[34rem] text-lg leading-relaxed">
-            Tell us about your product and the developers you want to reach. We&apos;ll put together a plan.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-paper hover:bg-ink-3">
-              Book a call <ArrowUpRight className="size-4" />
-            </a>
-            <Link href="/services" className="btn border border-ink/30 hover:bg-ink/10">
-              See our services <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </>
+  );
+}
+
+function ClosingCta() {
+  return (
+    <section className="shell pb-24 md:pb-32">
+      <div className="rounded-[1.75rem] bg-orange p-8 text-ink md:p-12">
+        <p className="display text-[clamp(2rem,5vw,4rem)]">Want results like these?</p>
+        <p className="mt-4 max-w-[34rem] text-lg leading-relaxed">
+          Tell us about your product and the developers you want to reach. We&apos;ll put together a plan.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-paper hover:bg-ink-3">
+            Book a call <ArrowUpRight className="size-4" />
+          </a>
+          <Link href="/services" className="btn border border-ink/30 hover:bg-ink/10">
+            See our services <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

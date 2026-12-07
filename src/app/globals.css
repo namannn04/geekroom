@@ -198,12 +198,30 @@ body {
   }
 }
 
+/* Country flag marquee: the track holds its list twice, so -50% lands on a seamless repeat */
+.flag-track {
+  animation: flag-scroll 70s linear infinite;
+}
+.flag-track-reverse {
+  animation-direction: reverse;
+}
+.flag-row:hover .flag-track {
+  animation-play-state: paused;
+}
+@keyframes flag-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* No drift: let the rows scroll by hand instead */
-  .testimonial-track {
+  .testimonial-track,
+  .flag-track {
     animation: none !important;
   }
-  .testimonial-row {
+  .testimonial-row,
+  .flag-row {
     overflow-x: auto;
   }
 

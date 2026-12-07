@@ -55,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         {/* Applies the saved theme before first paint so there's no flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
