@@ -84,8 +84,23 @@ export default async function CaseStudyPage({ params }: Props) {
         </ol>
       </section>
 
+      {study.operatingModel && (
+        <section className="shell grid gap-12 pb-24 md:pb-32 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+          <SectionHead size="sm" index="03" title={<>How we <em>ran it</em></>} />
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {study.operatingModel.map((m, i) => (
+              <li key={m.title} className="rounded-[1.25rem] border border-line bg-ink-2 p-6 md:p-8">
+                <span aria-hidden className={`block h-1 w-8 rounded-full ${i % 3 === 0 ? "bg-orange" : "bg-teal"}`} />
+                <h3 className="mt-4 font-display text-2xl font-bold [font-stretch:90%]">{m.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="shell pb-24 md:pb-32">
-        <SectionHead index="03" title={<>The <em>results</em></>} />
+        <SectionHead index={study.operatingModel ? "04" : "03"} title={<>The <em>results</em></>} />
         <ul className="mt-14 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
           {study.results.map((r) => (
             <li key={r.label} className="border-r border-b border-line p-6 md:p-8">
