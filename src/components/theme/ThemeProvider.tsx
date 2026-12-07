@@ -7,12 +7,12 @@ export type Theme = "dark" | "light";
 export const THEME_KEY = "gr-theme";
 
 /**
- * Runs in <head> before first paint so a saved light theme never flashes dark.
- * Dark is the brand default; a saved choice wins.
+ * Runs in <head> before first paint so a saved dark theme never flashes light.
+ * Light is the default; a saved choice wins.
  */
-export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: "light", toggle: () => {} });
 
 export const useTheme = () => useContext(ThemeContext);
 
@@ -20,11 +20,11 @@ export const useTheme = () => useContext(ThemeContext);
 export const paperRgb = (theme: Theme) => (theme === "light" ? "20,22,19" : "238,236,230");
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   // Pick up whatever the head script applied
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 
   const toggle = useCallback(() => {
