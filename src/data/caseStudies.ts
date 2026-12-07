@@ -53,7 +53,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Global AI Hackathon",
         text: "Our widest reach this quarter: 3,000 builders registered from 65+ countries. Bifrost (by Maxim AI) was title partner, with Tavily, Omnidimension and Pathway alongside.",
-        link: { href: "/case-studies/bifrost", label: "Read the Bifrost case study" },
+        link: { href: "/event/global-ai-hackathon", label: "See the event" },
       },
       {
         title: "Infer-a-thon",
@@ -110,79 +110,6 @@ export const caseStudies: CaseStudy[] = [
       { value: "65+", label: "Countries taking part in our biggest global hackathon" },
       { value: "Top 3", label: "Google rankings on global keyword lists, through SEO and content" },
     ],
-  },
-  {
-    slug: "bifrost",
-    client: "Bifrost (by Maxim AI)",
-    logo: "/images/partners/bifrost.png",
-    category: "Global hackathon + livestreams",
-    title: "Bifrost crossed 10K GitHub stars with builders from 63+ countries",
-    summary:
-      "Bifrost is Maxim AI's open-source AI gateway: one OpenAI-compatible API across 23+ model providers, with failover, load balancing, semantic caching and governance built in. As title partner of Geek Room's Global AI Hackathon, it landed in the hands of 3,000+ builders worldwide, who shipped 450+ projects on it.",
-    services: ["Hackathons", "Livestreams", "Community"],
-    date: "Oct – Nov 2026",
-    image: "/images/case-studies/bifrost-poster.webp",
-    preview: "/images/case-studies/bifrost-poster-square.jpg",
-    shortTitle: "Bifrost crossed 10K GitHub stars",
-    links: [
-      { href: "https://hackculture.io/hackathons/ai-global-hackathon", label: "Hackathon site", external: true },
-      { href: "https://github.com/maximhq/bifrost", label: "Bifrost on GitHub", external: true },
-    ],
-    challenge: [
-      "An AI gateway is infrastructure. Its value shows up when real agents hit real provider outages, real token bills and real spend limits, so the Bifrost team didn't want developers to just read about it. They wanted them to build with it.",
-      "And they wanted that to happen globally: builders across countries and time zones, not one city or one campus, with the open-source repository as the place everyone landed.",
-    ],
-    approach: [
-      {
-        title: "A fully virtual, global AI hackathon",
-        text: "We ran the Global AI Hackathon from 9 October to 29 November 2026, open to anyone in any country, in teams of 1–4, with an $11.5K prize pool. Discord carried announcements, support and team formation.",
-        link: { href: "/event/global-ai-hackathon", label: "See the event" },
-      },
-      {
-        title: "Problem statements built around Bifrost",
-        text: "Three of the six themes were designed with the Bifrost team: a coding agent that finishes real tasks on the fewest tokens while surviving provider outages and enforcing spend limits, a benchmarking platform for AI agents, and extending the open-source gateway itself with a plugin, provider integration or feature worth sending upstream. A joint challenge with Tavily used both.",
-      },
-      {
-        title: "Build with Bifrost, live",
-        text: "A one-hour workshop livestream with Bifrost's founding and GTM engineers walked teams through the gateway, so they could go from setup to building in a single session.",
-      },
-      {
-        title: "Final judging, streamed live",
-        text: "The top teams of the Bifrost track pitched to the judges live on YouTube, presenting from the Philippines, the USA, Canada, Europe and beyond, in a three-hour final round anyone could watch.",
-      },
-    ],
-    impact:
-      "The hackathon turned into a global marketing push for Bifrost. Builders from every time zone built on it, and the repository crossed 10,000 GitHub stars during the event.",
-    results: [
-      { value: "3,000+", label: "Registrations" },
-      { value: "1,700+", label: "Teams formed" },
-      { value: "450+", label: "Projects submitted" },
-      { value: "63+", label: "Countries represented" },
-      { value: "10K+", label: "GitHub stars crossed on the Bifrost repo" },
-      { value: "27K+", label: "Impressions on the hackathon page" },
-    ],
-    videos: [
-      {
-        title: "Build with Bifrost Workshop",
-        href: "https://www.youtube.com/live/_SHK3mYvi4A",
-        image: "/images/case-studies/bifrost-workshop.jpg",
-        duration: "1:07:01",
-        meta: "YouTube · Live",
-      },
-      {
-        title: "Bifrost Track Final Round Judging",
-        href: "https://www.youtube.com/live/lmWkCwjzphc",
-        image: "/images/case-studies/bifrost-judging.jpg",
-        duration: "2:59:30",
-        meta: "YouTube · Live",
-      },
-    ],
-    quote: {
-      text: "Partnering with Geek Room for our hackathon was a fantastic experience. They handled the entire execution seamlessly, stayed open to feedback at every step, and were super responsive throughout.",
-      name: "Swapnoneel Saha",
-      role: "GTM Engineer, Bifrost (by Maxim AI)",
-      image: "/images/testimonials/swapnoneel-saha.jpg",
-    },
   },
 ];
 
