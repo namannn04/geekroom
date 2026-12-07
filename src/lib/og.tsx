@@ -93,15 +93,21 @@ export type OgCard = {
   image?: string;
   /** Logos from /public shown in a row under the subtitle */
   logos?: string[];
+  /** Square images from /public fanned out on the right like a stack of cards, e.g. case study posters */
+  stack?: string[];
 };
 
 /** Render a page's preview card. */
-export async function renderOg({ eyebrow, title, subtitle, live, image, logos }: OgCard) {
-  const [fonts, cover, logoImgs] = await Promise.all([
+export async function renderOg({ eyebrow, title, subtitle, live, image, logos, stack }: OgCard) {
+  const [fonts, single, logoImgs, stackImgs] = await Promise.all([
     loadFonts(),
     image ? publicImage(image) : Promise.resolve(null),
     Promise.all((logos ?? []).map((l) => publicImage(l, 320))),
+    Promise.all((stack ?? []).slice(0, 3).map((src) => publicImage(src, 760))),
   ]);
+  const fan = stackImgs.filter((src): src is string => Boolean(src));
+  // A stack takes the same right-hand column as a single cover image
+  const cover = single ?? (fan.length ? fan[0] : null);
   const has = (name: string) => fonts.some((f) => f.name === name);
   const display = has("Anybody") ? "Anybody" : undefined;
   const sans = has("Schibsted") ? "Schibsted" : undefined;
@@ -174,8 +180,37 @@ export async function renderOg({ eyebrow, title, subtitle, live, image, logos }:
           </div>
         </div>
 
-        {/* Optional image column */}
-        {cover && (
+        {/* Optional image column: a fanned stack, or one cover */}
+        {fan.length > 1 && (
+          <div style={{ display: "flex", position: "relative", width: 440 * S, height: "100%", alignItems: "center", justifyContent: "center" }}>
+            {fan.map((src, i) => {
+              const n = fan.length;
+              const offset = i - (n - 1) / 2;
+              return (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={i}
+                  src={src}
+                  width={340 * S}
+                  height={340 * S}
+                  alt=""
+                  style={{
+                    position: "absolute",
+                    left: (50 + offset * 70) * S,
+                    top: (70 + Math.abs(offset) * 14) * S,
+                    width: 340 * S,
+                    height: 340 * S,
+                    borderRadius: 26 * S,
+                    border: `${2 * S}px solid rgba(238,236,230,0.15)`,
+                    boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
+                    transform: `rotate(${offset * 7}deg)`,
+                  }}
+                />
+              );
+            })}
+          </div>
+        )}
+        {cover && fan.length <= 1 && (
           <div style={{ display: "flex", alignItems: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
