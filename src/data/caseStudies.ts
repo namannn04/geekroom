@@ -111,6 +111,37 @@ export const caseStudies: CaseStudy[] = [
       { value: "Top 3", label: "Google rankings on global keyword lists, through SEO and content" },
     ],
   },
+  {
+    slug: "vibe-a-thon",
+    client: "2nd Brain Labs",
+    logo: "/images/brand/geek-room-badge.png",
+    category: "Hackathon",
+    title: "Vibe-a-thon: 300+ participants in a week, building on Synapse",
+    shortTitle: "Vibe-a-thon: 300+ participants in a week",
+    summary:
+      "In November we ran a week-long online hackathon with 2nd Brain Labs. 300+ people from 30+ countries signed up within a week, 60+ projects came in, and 14 finalists presented live. Here is how far it reached, what came out of it, and what the three winners built.",
+    services: ["Hackathons", "Community", "Developer feedback"],
+    date: "Nov – Dec 2026",
+    image: "/images/case-studies/vibe-a-thon-poster.webp",
+    preview: "/images/case-studies/vibe-a-thon-poster-square.jpg",
+    links: [{ href: "https://luma.com/k1fova8c", label: "Event page", external: true }],
+    challenge: [
+      "2nd Brain Labs wanted builders to put the Synapse CLI to work on code that already exists, and to build AI products a business could use, in seven days.",
+    ],
+    approach: [
+      {
+        title: "A week-long online hackathon",
+        text: "Open to working professionals and interns anywhere, with a $1,000 prize pool and two live final rounds on 8 and 9 December.",
+        link: { href: "/event/vibeathon-2nd-brain-labs", label: "See the event" },
+      },
+    ],
+    results: [
+      { value: "300+", label: "Participants, all signed up within a week" },
+      { value: "60+", label: "Projects submitted" },
+      { value: "30+", label: "Countries taking part" },
+      { value: "14", label: "Finalists presented live" },
+    ],
+  },
 ];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);

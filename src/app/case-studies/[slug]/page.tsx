@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import VideoCard from "@/components/services/VideoCard";
 import QuarterInReview from "@/components/case-studies/QuarterInReview";
+import Vibeathon from "@/components/case-studies/vibe-a-thon";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -31,6 +32,14 @@ export default async function CaseStudyPage({ params }: Props) {
     return (
       <>
         <QuarterInReview />
+        <ClosingCta />
+      </>
+    );
+  }
+  if (study.slug === "vibe-a-thon") {
+    return (
+      <>
+        <Vibeathon />
         <ClosingCta />
       </>
     );

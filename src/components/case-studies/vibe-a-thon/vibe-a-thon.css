@@ -1,0 +1,73 @@
+/*
+ * Styles for the Vibe-a-thon case study only. Every rule is scoped under .vat (the story's wrapper),
+ * so nothing here reaches the rest of the site. Colours and fonts come from the site's own tokens in globals.css.
+ */
+
+.vat .card { border: 1px solid var(--line-strong); background: var(--ink-2); border-radius: 1.618rem; }
+.vat .tnum { font-variant-numeric: tabular-nums; }
+.vat .mask-x { mask-image: linear-gradient(90deg, #0000, #000 8% 92%, #0000); }
+.vat .btn-primary svg, .vat .btn-ghost svg { transition: transform 0.25s var(--ease-out); }
+.vat .btn-primary:hover svg.arrow-ur, .vat .btn-ghost:hover svg.arrow-ur { transform: translate(2px, -2px); }
+
+/* Marquee, same timing model as the site's flag-track */
+@keyframes vat-marquee { to { transform: translateX(-50%); } }
+.vat .marquee-track { animation: vat-marquee 60s linear infinite; }
+.vat .marquee-track.reverse { animation-direction: reverse; }
+.vat .marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Typed command caret */
+@keyframes vat-caret { 50% { opacity: 0; } }
+.vat .caret { animation: vat-caret 1s steps(1) infinite; }
+
+/* Hero entrance on load: fades (and rises), and the big number wipes up. CSS only, so it never hides content. */
+@keyframes vat-in { from { opacity: 0; } }
+@keyframes vat-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes vat-wipe { from { clip-path: inset(100% 0 0 0); } }
+.vat .vat-in { animation: vat-in 0.8s var(--ease-out) var(--d, 0s) both; }
+.vat .vat-rise { animation-name: vat-rise; }
+.vat .vat-wipe { animation: vat-wipe 1.1s var(--ease-out) both; }
+
+/*
+ * Scroll reveals. Content is visible by default; it only starts hidden when scripting is on,
+ * and the story's observer adds .is-in as each element crosses the trigger line.
+ */
+@media (scripting: enabled) {
+  .vat [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .vat [data-reveal].is-in { opacity: 1; transform: none; }
+
+  /* Section headings: the heading itself stays put and each word rises out of its mask */
+  .vat .sh[data-reveal] { opacity: 1; transform: none; }
+  .vat .sh .sh-word { transform: translateY(105%); transition: transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+  .vat .sh.is-in .sh-word { transform: none; }
+}
+.vat .sh-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.vat .sh-word { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vat [data-reveal] { transform: none !important; }
+  .vat .sh .sh-word { transform: none !important; }
+  .vat .marquee-track, .vat .vat-in, .vat .vat-wipe { animation: none; }
+}
+
+/* Chapter grids that only define columns at lg: one shrinkable column below that, so long lines and figures never overflow */
+@media (max-width: 1023.98px) {
+  .vat .grid[class*="lg:grid-cols"]:not([class*="md:grid-cols"]):not([class*="sm:grid-cols"]):not([class~="grid-cols-2"]) { grid-template-columns: minmax(0, 1fr); }
+}
+.vat .grid > * { min-width: 0; }
+
+/* Figures drawn in the Hairline manner (figures/): hairline strokes at any size */
+.vat .hl svg :is(path, line, circle, ellipse, polyline, polygon, rect) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--hairline-stroke, 1);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vat .hl { --hl-text: rgba(var(--paper-rgb), 0.78); --hl-hitext: var(--orange-deep); }
+[data-theme="dark"] .vat .hl, [data-theme="light"] .vat .theme-dark .hl { --hl-hitext: var(--orange); }
+.vat .hl svg text { font-family: var(--font-jetbrains), ui-monospace, monospace; letter-spacing: 0.04em; }
+.vat .hl:focus-visible { outline: 1.5px solid var(--orange); outline-offset: 4px; }
