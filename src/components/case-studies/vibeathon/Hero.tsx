@@ -8,7 +8,7 @@ import { CountUp } from "./ui";
 import Globe from "./figures/Globe";
 import { EVENT, hero, media, meta } from "@/data/vibeathon";
 
-/** Entrance on load, in CSS (vibe-a-thon.css .vat-in): visible without JavaScript and still under reduced motion. */
+/** Entrance on load, in CSS (vibeathon.css .vat-in): visible without JavaScript and still under reduced motion. */
 const enter = (delay: number, rise = false) => ({
   className: rise ? "vat-in vat-rise" : "vat-in",
   style: { ["--d" as string]: `${delay}s` } as CSSProperties,

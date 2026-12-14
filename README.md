@@ -63,10 +63,12 @@ public/images/             Brand, event, team, speaker, and partner assets
 src/
   app/                     Pages, metadata, and API routes
     api/contact/           Contact form endpoint
+    case-studies/[slug]/   Individual case study pages
     event/[slug]/          Individual event pages
     partners/wayzyy/       Wayzyy partner page
   components/
     about/                 About page sections
+    case-studies/          Bespoke case study layouts and their shared kit
     contact/               Contact form components
     events/                Event listing and ticket components
     home/                  Homepage sections
@@ -75,6 +77,7 @@ src/
     three/                 3D visuals
     ui/                    Shared interface components
   data/
+    caseStudies.ts         Case study catalogue (list, metadata, link previews)
     events.ts              Event catalogue and related helpers
     site.ts                Community content and site configuration
   lib/                     Shared motion and visual utilities
@@ -84,6 +87,8 @@ src/
 
 - `/` — community homepage.
 - `/about-us` — story, milestones, team, and community reviews.
+- `/case-studies` — partner case studies.
+- `/case-studies/[slug]` — an individual case study.
 - `/event` — event catalogue and category filters.
 - `/event/[slug]` — event details and registration.
 - `/partners/wayzyy` — Wayzyy partnership details.
@@ -101,6 +106,13 @@ To add or update an event:
 2. Add or edit its entry in `src/data/events.ts`, following the existing event type and entries.
 3. Use a unique slug and check dates, category, image path, and registration links.
 4. Review the event catalogue and individual event page locally.
+
+To add a case study:
+
+1. Add its posters and images to `public/images/case-studies/`, each named after the study, such as `vibe-a-thon-poster.webp`.
+2. Add its entry to `src/data/caseStudies.ts`. The case studies list, sitemap and link-preview images pick it up from there.
+3. Studies without a bespoke layout use the default page in `src/app/case-studies/[slug]/page.tsx`.
+4. For a bespoke layout, add a component under `src/components/case-studies/`: a single file such as `QuarterInReview.tsx` for a small layout, or a lowercase folder named after the study, such as `vibeathon/`, entered through its `index.tsx`, for a larger one. Keep long copy in `src/data/<study>.ts`, then add a branch for the slug in the case study page.
 
 Event pages and the sitemap use the shared event catalogue. Content is maintained in source files; this repository currently has no database configuration or `db:seed` command.
 

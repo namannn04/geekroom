@@ -13,7 +13,7 @@ import { Barnaby, EmailChrono, PodiumSection, SynapseIQ } from "./Winners";
 import Lessons from "./Lessons";
 import ChapterNav from "./ChapterNav";
 import { IN_VIEW_MARGIN } from "./config";
-import "./vibe-a-thon.css";
+import "./vibeathon.css";
 
 /*
  * Vibe-a-thon with 2nd Brain Labs (Nov – Dec 2026): reach and results first, then the 14 finalists and the
