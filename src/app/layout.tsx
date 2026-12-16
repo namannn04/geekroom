@@ -7,6 +7,8 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import PageTransition from "@/components/motion/PageTransition";
 import ChinkuDock from "@/components/layout/ChinkuDock";
 import ThemeProvider, { themeScript } from "@/components/theme/ThemeProvider";
+import DoomsdayBar from "@/components/layout/DoomsdayBar";
+import { DOOMSDAY_ENDS_AT } from "@/lib/doomsday";
 import "./globals.css";
 import { stat } from "@/data/stats";
 
@@ -59,6 +61,11 @@ export default function RootLayout({
       <head>
         {/* Applies the saved theme before first paint so there's no flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(Date.now()<${DOOMSDAY_ENDS_AT})document.documentElement.classList.add("doomsday")`,
+          }}
+        />
       </head>
       <body className={`${anybody.variable} ${schibsted.variable} ${jetbrains.variable}`}>
         <ThemeProvider>
@@ -71,6 +78,7 @@ export default function RootLayout({
           </PageTransition>
           {/* Outside the page transition so its fixed position isn't trapped by transforms */}
           <ChinkuDock />
+          <DoomsdayBar />
         </SmoothScroll>
         </ThemeProvider>
       </body>

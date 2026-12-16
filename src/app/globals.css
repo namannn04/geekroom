@@ -250,3 +250,59 @@ body {
 #main-content {
   scroll-margin-top: 6rem;
 }
+
+/*
+ * Doomsday limited edition (until 25 Dec 2026, see lib/doomsday.ts): iron and emerald, whichever
+ * theme the visitor picked. Turned on before first paint.
+ */
+html.doomsday,
+html.doomsday[data-theme] .theme-dark {
+  --ink: #050a07;
+  --ink-2: #0b1410;
+  --ink-3: #111e18;
+  --paper: #e4ece6;
+  --muted: rgba(228, 236, 230, 0.7);
+  --subtle: rgba(228, 236, 230, 0.5);
+  --line: rgba(120, 255, 170, 0.1);
+  --line-strong: rgba(120, 255, 170, 0.2);
+  --orange: #2ee07e;
+  --orange-deep: #17a95a;
+  --teal: #a9bdb2;
+  --paper-rgb: 228, 236, 230;
+  --mark-eye: #fefefe;
+  color-scheme: dark;
+}
+html.doomsday[data-theme] {
+  --ink: #050a07;
+  --ink-2: #0b1410;
+  --ink-3: #111e18;
+  --paper: #e4ece6;
+  --muted: rgba(228, 236, 230, 0.7);
+  --subtle: rgba(228, 236, 230, 0.5);
+  --line: rgba(120, 255, 170, 0.1);
+  --line-strong: rgba(120, 255, 170, 0.2);
+  --paper-rgb: 228, 236, 230;
+  --mark-eye: #fefefe;
+}
+/* Text on the bright emerald panels stays dark. */
+html.doomsday[data-theme] .bg-orange {
+  --ink: #e4ece6;
+  --paper: #03140a;
+  --muted: rgba(3, 20, 10, 0.72);
+  --subtle: rgba(3, 20, 10, 0.56);
+  --line: rgba(3, 20, 10, 0.14);
+  --line-strong: rgba(3, 20, 10, 0.24);
+  --paper-rgb: 3, 20, 10;
+  --mark-eye: #03140a;
+}
+html.doomsday body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(70% 45% at 50% 0%, rgba(46, 224, 126, 0.14), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(180, 255, 210, 0.02) 0 1px, transparent 1px 3px);
+  background-attachment: fixed;
+}
+/* Partner logos in one white during the edition, so dark wordmarks stay visible on iron. */
+html.doomsday .partner-logo {
+  filter: brightness(0) invert(1);
+}
