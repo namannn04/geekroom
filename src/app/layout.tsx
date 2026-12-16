@@ -11,6 +11,7 @@ import DoomsdayBar from "@/components/layout/DoomsdayBar";
 import { DOOMSDAY_ENDS_AT } from "@/lib/doomsday";
 import "./globals.css";
 import { stat } from "@/data/stats";
+import { JsonLd, organizationLd } from "@/lib/jsonld";
 
 // Anybody exposes a width axis (50–150%) that the display type and scroll animations lean on
 const anybody = Anybody({
@@ -68,6 +69,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${anybody.variable} ${schibsted.variable} ${jetbrains.variable}`}>
+        <JsonLd data={organizationLd()} />
         <ThemeProvider>
         <Link href="#main-content" className="skip-link">Skip to content</Link>
         <SmoothScroll>
