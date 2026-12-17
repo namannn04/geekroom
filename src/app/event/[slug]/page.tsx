@@ -11,6 +11,7 @@ import Countdown from "@/components/events/Countdown";
 import Funnel from "@/components/ui/Funnel";
 import { events, eventsByDate, getEvent, kindLabel } from "@/data/events";
 import { pageMetadata } from "@/lib/metadata";
+import { JsonLd, eventLd } from "@/lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,6 +40,7 @@ export default async function EventPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={eventLd(event)} />
       <section className="shell pt-32 md:pt-40">
         <Link href="/event" className="btn-ghost mb-10 !py-2">
           <ArrowLeft className="size-3.5" /> All events
