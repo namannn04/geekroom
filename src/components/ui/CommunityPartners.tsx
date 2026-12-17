@@ -2,13 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { communityPartners } from "@/data/site";
+import type { PartnerLink } from "@/data/events";
 
-export default function CommunityPartners({ className = "" }: { className?: string }) {
+/** A strip of partner logos, each linking to the partner. Defaults to the community partners. */
+export default function CommunityPartners({
+  className = "",
+  label = "Community partners",
+  items = communityPartners,
+}: {
+  className?: string;
+  label?: string;
+  items?: readonly PartnerLink[];
+}) {
   return (
     <section className={`shell ${className}`}>
-      <p className="label">Community partners</p>
+      <p className="label">{label}</p>
       <ul className="theme-dark mt-3 flex flex-wrap rounded-[1.25rem] border border-line bg-ink px-3 md:px-5">
-        {communityPartners.map((p) => (
+        {items.map((p) => (
           <li key={p.name} className="border-b border-line">
             {(() => {
               const cls =
@@ -17,12 +27,12 @@ export default function CommunityPartners({ className = "" }: { className?: stri
                 <>
                   <Image
                     src={p.logo}
-                    alt={"wordmark" in p ? "" : p.name}
+                    alt={p.wordmark ? "" : p.name}
                     width={240}
                     height={55}
-                    className={`partner-logo w-auto opacity-90 transition-opacity group-hover:opacity-100 ${"height" in p ? p.height : "h-10"}`}
+                    className={`w-auto opacity-90 transition-opacity group-hover:opacity-100 ${p.height ?? "h-10"}`}
                   />
-                  {"wordmark" in p && <span className="font-display text-3xl font-extrabold [font-stretch:90%]">{p.name}</span>}
+                  {p.wordmark && <span className="font-display text-3xl font-extrabold [font-stretch:90%]">{p.name}</span>}
                   <ArrowUpRight className="size-5 text-subtle group-hover:text-orange" />
                 </>
               );

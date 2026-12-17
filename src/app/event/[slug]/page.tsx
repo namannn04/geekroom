@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import EventHero from "@/components/events/EventHero";
 import EventTicket from "@/components/events/EventTicket";
 import CommunityPartners from "@/components/ui/CommunityPartners";
+import { communityPartners } from "@/data/site";
 import Countdown from "@/components/events/Countdown";
 import Funnel from "@/components/ui/Funnel";
 import { events, eventsByDate, getEvent, kindLabel } from "@/data/events";
@@ -132,7 +133,15 @@ export default async function EventPage({ params }: Props) {
         </aside>
       </section>
 
-      {event.communityPartners && <CommunityPartners className="pb-16 md:pb-24" />}
+      {event.partners?.length ? (
+        <CommunityPartners label="Partners" items={event.partners} className={event.communityPartners ? "pb-10" : "pb-16 md:pb-24"} />
+      ) : null}
+      {event.communityPartners && (
+        <CommunityPartners
+          className="pb-16 md:pb-24"
+          items={communityPartners.filter((c) => !event.partners?.some((p) => p.url === c.url))}
+        />
+      )}
 
       <section className="shell pb-24 md:pb-32">
         <h2 className="display text-[clamp(2.2rem,5vw,4rem)]">
