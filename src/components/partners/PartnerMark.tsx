@@ -36,7 +36,7 @@ export default function PartnerMark({ name, logo, mark = false, invert = false, 
       alt={name}
       width={160}
       height={60}
-      className={`partner-logo ${h} h-auto w-auto max-w-full object-contain ${invert ? "brightness-0 invert" : ""}`}
+      className={`${h} h-auto w-auto max-w-full object-contain ${invert ? "brightness-0 invert" : ""}`}
     />
   );
 }

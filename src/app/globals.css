@@ -302,7 +302,3 @@ html.doomsday body {
     repeating-linear-gradient(0deg, rgba(180, 255, 210, 0.02) 0 1px, transparent 1px 3px);
   background-attachment: fixed;
 }
-/* Partner logos in one white during the edition, so dark wordmarks stay visible on iron. */
-html.doomsday .partner-logo {
-  filter: brightness(0) invert(1);
-}

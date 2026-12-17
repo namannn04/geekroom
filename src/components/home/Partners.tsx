@@ -52,7 +52,7 @@ export default function Partners() {
 
       <div data-wall className="theme-dark grid grid-cols-3 overflow-hidden rounded-[1.25rem] border-t border-l border-line bg-ink [perspective:900px] sm:grid-cols-4">
         {partners.map((p) => {
-          const logo = <Image src={p.logo} alt={p.name} width={120} height={60} className="partner-logo max-h-11 h-auto w-auto object-contain opacity-85" />;
+          const logo = <Image src={p.logo} alt={p.name} width={120} height={60} className="max-h-11 h-auto w-auto object-contain opacity-85" />;
           if (!p.story) {
             return (
               <div key={p.name} data-cell title={p.name} className="grid aspect-square place-items-center border-r border-b border-line p-5">

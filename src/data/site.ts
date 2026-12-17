@@ -386,4 +386,5 @@ export const communityPartners = [
   { name: "Sangram AI", url: "https://www.linkedin.com/company/sangram-ai/", logo: "/images/partners/sangram-ai.png", height: "h-14" },
   // Internal: opens our own page about Wayzyy
   { name: "Wayzyy", url: "/partners/wayzyy", logo: "/images/partners/wayzyy.svg", wordmark: true },
+  { name: "Lungoor Notes", url: "https://lungoor.ai", logo: "/images/partners/lungoor.png", wordmark: true },
 ];

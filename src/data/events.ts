@@ -5,6 +5,8 @@ export type EventKind = (typeof eventKinds)[number];
 /** URL-safe form of a category, used for `/event?category=…` links. */
 export const kindSlug = (kind: EventKind) => kind.toLowerCase().replace(/\s+/g, "-");
 
+export type PartnerLink = { name: string; url: string; logo: string; wordmark?: boolean; height?: string };
+
 export type EventItem = {
   slug: string;
   title: string;
@@ -23,6 +25,8 @@ export type EventItem = {
   chipLabel?: string;
   /** Show the community partners strip on the event page */
   communityPartners?: boolean;
+  /** The event's own partners, shown in a strip with a link to each (their backlink from us). */
+  partners?: PartnerLink[];
   /** Only the month is known: the chip shows the month instead of a day */
   approx?: boolean;
   location?: string;
@@ -48,6 +52,10 @@ export const events: EventItem[] = [
     city: "Online",
     code: "WEB",
     title: "Infer-a-thon with Superlinked",
+    partners: [
+      { name: "Superlinked", url: "https://superlinked.com", logo: "/images/partners/superlinked.svg", height: "h-9" },
+      { name: "Lungoor Notes", url: "https://lungoor.ai", logo: "/images/partners/lungoor.png", wordmark: true },
+    ],
     date: "Registration closes 5 Dec 2026",
     chipLabel: "Registration closes",
     communityPartners: true,
