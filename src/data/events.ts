@@ -151,7 +151,7 @@ export const events: EventItem[] = [
     tagline: "Code India Forward",
     highlights: [
       "Registration is open until 15 January 2027",
-      "Offline hackathon at Battery Smart, Gurugram, on 6–7 February 2027",
+      "Offline hackathon at Battery Smart, Gurugram, on 20–21 February 2027",
       "₹1,00,000 in cash prizes, plus ₹20,000 in Amazon vouchers",
       "Special prize: PlayStation 5 + GTA VI, worth ₹50,000",
       "Pre-placement interview opportunities with Battery Smart",
@@ -159,7 +159,7 @@ export const events: EventItem[] = [
     ],
     description: [
       "HackSmart is back for its second edition. Organised by Battery Smart and Geek Room, HackSmart 2.0 brings developers, students, working professionals and innovators together to build practical solutions for real-world challenges in electric mobility, from battery swapping and operational efficiency to automation.",
-      "Registrations on Unstop are open until 15 January, and the organising team shortlists participants based on their profiles. Shortlisted builders attend a kickoff covering the problem statements and evaluation criteria, then build with mentors on hand at Battery Smart's office in Gurugram on 6–7 February 2027.",
+      "Registrations on Unstop are open until 15 January, and the organising team shortlists participants based on their profiles. Shortlisted builders attend a kickoff covering the problem statements and evaluation criteria, then build with mentors on hand at Battery Smart's office in Gurugram on 20–21 February 2027.",
       "Teams demo their solutions to the jury in 10 minutes, and the top five advance to a 7-minute final pitch. The winner takes ₹50,000, the first runner-up ₹30,000 and the second runner-up ₹20,000. A PlayStation 5 and GTA VI go to one outstanding team, judged separately from the main rankings.",
       "Participants with 6 months to 1 year of professional experience are eligible for a pre-placement interview with Battery Smart. Projects are judged on innovation, technical implementation, feasibility, scalability and industry relevance.",
     ],
